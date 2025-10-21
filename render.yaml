@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: gotmv-site
+    runtime: node
+    plan: free
+    buildCommand: pnpm install && pnpm build
+    staticPublishPath: ./client/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
