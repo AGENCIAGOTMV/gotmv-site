@@ -261,3 +261,34 @@
     }
   }
 }
+
+.word-cloud-word {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: bold;
+  color: #15CBE0;
+  opacity: 0;
+  animation: floatAndFade 15s infinite ease-in-out;
+  text-shadow: 0 0 10px rgba(21, 203, 224, 0.3);
+}
+
+@keyframes floatAndFade {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.2);
+    opacity: 0;
+  }
+}
+

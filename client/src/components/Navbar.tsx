@@ -40,13 +40,13 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-8">
             {menuItems.map((item) => (
               <Link key={item.href} href={item.href}>
-                <a className="text-foreground hover:text-primary transition-colors font-medium">
+                <a className="text-foreground hover:text-primary transition-colors font-bold text-lg uppercase">
                   {item.label}
                 </a>
               </Link>
             ))}
             <Link href="/contato">
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg uppercase">
                 Fale Conosco
               </Button>
             </Link>
@@ -74,7 +74,7 @@ export default function Navbar() {
                 <Link key={item.href} href={item.href}>
                   <a 
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-foreground hover:text-primary transition-colors font-medium text-left px-4 py-2 block"
+                    className="text-foreground hover:text-primary transition-colors font-bold text-lg uppercase text-left px-4 py-2 block"
                   >
                     {item.label}
                   </a>
@@ -84,7 +84,8 @@ export default function Navbar() {
                 <Link href="/contato">
                   <Button
                     onClick={() => setIsMenuOpen(false)}
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                    size="lg"
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg uppercase"
                   >
                     Fale Conosco
                   </Button>

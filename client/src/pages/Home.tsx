@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
+import { useEffect } from "react";
 import {
   Target,
   TrendingUp,
@@ -65,6 +66,49 @@ export default function Home() {
     { icon: Award, title: "Excelência", description: "Atenção aos detalhes" },
   ];
 
+  const wordCloudWords = [
+    "ESTRATÉGIA", "MARKETING DIGITAL", "VENDAS", "TRADE MARKETING", "BRANDING",
+    "PERFORMANCE", "RESULTADOS", "CONSULTORIA", "INOVAÇÃO", "CRESCIMENTO",
+    "POSICIONAMENTO", "EXECUÇÃO", "SOLUÇÕES", "PARCERIA", "IMPACTO"
+  ];
+
+  useEffect(() => {
+    const container = document.getElementById("word-cloud-background");
+    if (!container) return;
+
+    const createWord = (word) => {
+      const span = document.createElement("span");
+      span.className = "word-cloud-word";
+      span.textContent = word;
+      
+      const size = Math.random() * (2.5 - 1) + 1; // 1rem to 2.5rem
+      span.style.fontSize = `${size}rem`;
+      span.style.animationDelay = `${Math.random() * 15}s`;
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.top = `${Math.random() * 100}%`;
+      span.style.setProperty("--x", `${(Math.random() - 0.5) * 200}px`); // -100px to 100px
+      span.style.setProperty("--y", `${(Math.random() - 0.5) * 200}px`); // -100px to 100px
+
+      container.appendChild(span);
+
+      // Remove word after one animation cycle to prevent too many elements
+      setTimeout(() => {
+        span.remove();
+      }, 15000);
+    };
+
+    // Initial population
+    wordCloudWords.forEach(word => createWord(word));
+
+    // Continuously add words
+    const interval = setInterval(() => {
+      const randomWord = wordCloudWords[Math.floor(Math.random() * wordCloudWords.length)];
+      createWord(randomWord);
+    }, 1000); // Add a new word every 1 second
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -126,34 +170,30 @@ export default function Home() {
       </section>
 
 
-      {/* About Section */}
-      <section className="py-20 relative overflow-hidden">
-        {/* Vídeo de Fundo */}
+
+
+      {/* Word Cloud Background Container */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900">
         <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="https://cdn.pixabay.com/video/2024/05/27/211592-945759718_large.mp4" type="video/mp4" />
-          </video>
-          {/* Overlay Suave para Legibilidade */}
-          <div className="absolute inset-0 bg-white/90" />
+          {/* Placeholder for animated word cloud - CSS/JS will populate this */}
+          <div id="word-cloud-background" className="absolute inset-0"></div>
         </div>
-        <div className="container">
+
+        {/* About Section */}
+        <section className="py-20 relative z-10">
+
+          <div className="container relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-12">
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl font-bold">Sobre a GO TMV</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <h2 className="text-3xl md:text-4xl font-bold text-white">Sobre a GO TMV</h2>
+              <p className="text-lg text-gray-200 leading-relaxed">
                 O nome <span className="font-semibold text-primary">GO</span> representa movimento, ação e progresso — o impulso para fazer acontecer. 
                 Já a sigla <span className="font-semibold text-primary">TMV</span> traduz a tríade estratégica que guia todas as entregas da agência: 
                 <span className="font-semibold"> Trade, Marketing e Vendas</span>. São pilares integrados, não isolados, que trabalham em sinergia 
                 para transformar presença de marca em performance de vendas.
               </p>
               <Link href="/sobre">
-                <Button variant="outline" size="lg">
+                <Button variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
                   Conheça Nossa História
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
@@ -168,8 +208,8 @@ export default function Home() {
                     <div className="w-12 h-12 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
                       <stat.icon className="h-6 w-6 text-primary" />
                     </div>
-                    <div className="text-3xl md:text-4xl font-bold text-primary">{stat.value}</div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
+                    <div className="text-3xl md:text-4xl font-bold text-[#15CBE0]">{stat.value}</div>
+                    <div className="text-sm text-gray-300">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -178,15 +218,15 @@ export default function Home() {
                            {/* Values */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
               {values.map((value, index) => (
-                <Card key={index} className="border-2 hover:border-primary transition-colors">
+                <Card key={index} className="border-2 hover:border-primary transition-colors bg-white/10 backdrop-blur-sm">
                   <CardHeader>
                     <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 mx-auto">
                       <value.icon className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle className="text-center">{value.title}</CardTitle>
+                    <CardTitle className="text-center text-white">{value.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-center text-muted-foreground text-sm">{value.description}</p>
+                    <p className="text-center text-gray-300 text-sm">{value.description}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -196,41 +236,28 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 bg-muted/30 relative overflow-hidden">
-        {/* Vídeo de Fundo */}
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="https://cdn.pixabay.com/video/2024/05/27/211592-945759718_large.mp4" type="video/mp4" />
-          </video>
-          {/* Overlay Suave para Legibilidade */}
-          <div className="absolute inset-0 bg-white/90" />
-        </div>
-        <div className="container">
+      <section className="py-20 relative z-10">
+
+        <div className="container relative z-10">
           <div className="max-w-6xl mx-auto space-y-12">
             <div className="text-center space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold">Nossos Serviços</h2>
-              <p className="text-lg text-muted-foreground">
+              <h2 className="text-3xl md:text-4xl font-bold text-white">Nossos Serviços</h2>
+              <p className="text-lg text-gray-200">
                 Soluções completas para impulsionar sua marca e seus resultados comerciais
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {services.map((service, index) => (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
+                <Card key={index} className="hover:shadow-lg transition-shadow bg-white/10 backdrop-blur-sm border-white/20">
                   <CardHeader>
                     <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                       <service.icon className="h-7 w-7 text-primary" />
                     </div>
-                    <CardTitle className="text-xl">{service.title}</CardTitle>
+                    <CardTitle className="text-xl text-white">{service.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <CardDescription className="text-base">{service.description}</CardDescription>
+                    <CardDescription className="text-base text-gray-300">{service.description}</CardDescription>
                   </CardContent>
                 </Card>
               ))}
@@ -249,15 +276,16 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20">
-        <div className="container">
+      <section className="py-20 relative z-10">
+
+        <div className="container relative z-10">
           <div className="max-w-4xl mx-auto">
-            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-background">
+            <Card className="border-2 border-primary/20 bg-white/10 backdrop-blur-sm">
               <CardHeader className="text-center space-y-4 pb-8">
-                <CardTitle className="text-3xl md:text-4xl">
+                <CardTitle className="text-3xl md:text-4xl text-white">
                   Pronto para Impulsionar seus Resultados?
                 </CardTitle>
-                <CardDescription className="text-lg">
+                <CardDescription className="text-lg text-gray-200">
                   Entre em contato e descubra como a GO TMV pode transformar sua estratégia em performance real.
                 </CardDescription>
               </CardHeader>
@@ -279,22 +307,9 @@ export default function Home() {
         </div>
       </section>
 
-      <Footer className="relative overflow-hidden">
-        {/* Vídeo de Fundo */}
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="https://cdn.pixabay.com/video/2024/05/27/211592-945759718_large.mp4" type="video/mp4" />
-          </video>
-          {/* Overlay Suave para Legibilidade */}
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-      </Footer>
+      <Footer />
+      </div> {/* End Word Cloud Background Container */}
+
     </div>
   );
 }
